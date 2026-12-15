@@ -16,6 +16,12 @@ in the browser. This repo ports that *idea* to ESP32-class hardware as an
 original, clean-room implementation (it does not contain the extracted
 GrokBot animation data).
 
+The character is original too: big **organic blob eyes** (not perfect
+circles — slightly taller than wide, left and right subtly different, with
+a soft hand-drawn bump), a **wavy cat-like mouth**, white on black. The
+imperfection is deliberate; it is what makes the face feel alive instead
+of geometric.
+
 ## Why procedural?
 
 | Approach | Flash cost | Feels alive? | Custom character |
@@ -65,8 +71,16 @@ same C++ code that runs on the ESP32, no mockups.
 
 ![All eight states](docs/media/states.png)
 
-`Idle` · `Listening` · `Thinking` · `Speaking` · `Happy` · `Sleepy` ·
-`Surprised` · `Sad`
+| State | Look |
+|---|---|
+| `Idle` | blob eyes, wavy mouth, gaze wanders, blinks |
+| `Listening` | eyes grow, focused on you |
+| `Thinking` | eyes up, three thinking dots |
+| `Speaking` | mouth opens with your audio level |
+| `Happy` | chevron eyes ^ ^, little bounce |
+| `Sleepy` | lids almost closed, slow breathing |
+| `Surprised` | biggest eyes, small O mouth |
+| `Sad` | lids down, mouth arcs downward |
 
 Feed `face.setAudioLevel(0..1)` from your microphone while listening or
 speaking and the mouth follows your voice.
@@ -82,8 +96,9 @@ speaking and the mouth follows your voice.
    in a virtual 240×240 space. The GFX adapter scales it to your panel,
    which is why one codebase covers round TFTs and tiny OLEDs.
 
-Custom character = change eye spacing/radius, mouth width, colour, or add
-a state. No assets to redraw.
+Custom character = change eye spacing/radius, the blob asymmetry, mouth
+width, colour, or add a state. No assets to redraw. The default face is
+white (`0xFFFF`) on black (`0x0000`); pass any RGB565 pair to the adapter.
 
 ## Wiring (GC9A01 + ESP32-S3)
 
