@@ -43,7 +43,7 @@ Boards: ESP32, ESP32-S3, ESP32-C3, ESP8266 (any Arduino-core board).
 #include "GrokFace_GFX.h"
 
 Adafruit_GC9A01A tft(10, 9, 8);              // CS, DC, RST
-GfxAdapter adapter{&tft, 0xFCAA, 0x0000, 1.0f, 120, 120};
+GfxAdapter adapter{&tft, 0xFFFF, 0x0000, 1.0f, 120, 120};
 grokface::Face face(makeCanvas(&adapter));
 
 void setup() { tft.begin(); }

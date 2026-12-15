@@ -9,7 +9,7 @@
 #include "../demo_states.h"
 
 Adafruit_ILI9341 tft(10, 9);  // CS, DC (no RST: Wokwi-friendly)
-GfxAdapter adapter{&tft, 0xFCAA, 0x0000, 1.0f, 160, 120};
+GfxAdapter adapter{&tft, 0xFFFF, 0x0000, 1.0f, 160, 120};
 grokface::Face face(makeCanvas(&adapter));
 
 void setup() { tft.begin(); tft.setRotation(1); }

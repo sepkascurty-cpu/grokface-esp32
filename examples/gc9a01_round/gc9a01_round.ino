@@ -8,7 +8,7 @@
 #include "../demo_states.h"
 
 Adafruit_GC9A01A tft(10, 9, 8);  // CS, DC, RST
-GfxAdapter adapter{&tft, 0xFCAA /*coral*/, 0x0000, 1.0f, 120, 120};
+GfxAdapter adapter{&tft, 0xFFFF /*white*/, 0x0000, 1.0f, 120, 120};
 grokface::Face face(makeCanvas(&adapter));
 
 void setup() { tft.begin(); }
