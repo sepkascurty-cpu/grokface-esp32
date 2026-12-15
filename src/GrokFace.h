@@ -158,16 +158,9 @@ class Face {
         canvas_.line(canvas_.ctx, ex - 20, eyeY + 8, ex, eyeY - 12, 7);
         canvas_.line(canvas_.ctx, ex, eyeY - 12, ex + 20, eyeY + 8, 7);
       } else {
-        // Organic blob eye, not a perfect circle: slightly taller than
-        // wide, left/right subtly different, with a soft bump on top —
-        // the hand-drawn irregularity is what makes it feel alive.
-        float asym = side < 0 ? 0.94f : 1.03f;
-        int ew = (int)(eyeR * 2 * 0.92f * asym);
-        int eh = (int)(eyeH * 1.06f);
-        int ey = eyeY + (side < 0 ? 3 : -3);  // gentle tilt
-        canvas_.fillRoundRect(canvas_.ctx, ex - ew / 2, ey - eh / 2, ew, eh, ew / 2);
-        if (eyeOpen_.x > 0.5f)
-          canvas_.fillCircle(canvas_.ctx, ex + side * ew / 6, ey - eh / 2 + ew / 6, ew / 3);
+        // Perfect round eyes; height follows blink/lids.
+        canvas_.fillRoundRect(canvas_.ctx, ex - eyeR, eyeY - eyeH / 2,
+                              eyeR * 2, eyeH, eyeR);
       }
     }
 
