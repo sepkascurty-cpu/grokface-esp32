@@ -145,9 +145,9 @@ class Face {
     int cy = (int)bob_.x;
     float squash = 1.0f + squash_.x * 0.04f;
 
-    int eyeDX = 42;
-    int eyeY = cy - 18 + (int)lookY_.x;
-    int eyeR = (int)(17 * eyeScale_.x);
+    int eyeDX = 52;
+    int eyeY = cy - 14 + (int)lookY_.x;
+    int eyeR = (int)(27 * eyeScale_.x);
     int eyeH = (int)(eyeR * 2 * (eyeOpen_.x < 0.06f ? 0.06f : eyeOpen_.x) * squash);
     if (eyeH < 3) eyeH = 3;
 
@@ -163,14 +163,16 @@ class Face {
       }
     }
 
-    // mouth: width follows smile, height follows mouthOpen
-    int mouthY = cy + 48;
-    int mouthW = (int)(34 + smile_.x * 26);
-    int mouthH = (int)(6 + mouth_.x * 34);
+    // mouth: wavy cat-like double arc; opens into a blob when speaking
+    int mouthY = cy + 52;
+    int mouthW = (int)(30 + smile_.x * 14);
+    int mouthH = (int)(6 + mouth_.x * 30);
     if (smile_.x < -0.2f) {
-      canvas_.arc(canvas_.ctx, cx, mouthY + 26, 30, 200, 340, 6);  // frown
-    } else if (mouth_.x < 0.18f && smile_.x > 0.2f) {
-      canvas_.arc(canvas_.ctx, cx, mouthY - 14, mouthW, 20, 160, 6);  // smile line
+      canvas_.arc(canvas_.ctx, cx, mouthY + 30, 28, 205, 335, 7);  // frown
+    } else if (mouth_.x < 0.35f) {
+      // two small arcs side by side = the wavy mouth
+      canvas_.arc(canvas_.ctx, cx - mouthW / 2, mouthY - 8, mouthW / 2, 15, 165, 7);
+      canvas_.arc(canvas_.ctx, cx + mouthW / 2, mouthY - 8, mouthW / 2, 15, 165, 7);
     } else {
       canvas_.fillRoundRect(canvas_.ctx, cx - mouthW / 2, mouthY - mouthH / 2,
                             mouthW, mouthH, mouthH / 2);
