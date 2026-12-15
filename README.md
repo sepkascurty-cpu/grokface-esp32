@@ -4,6 +4,8 @@
 ![platform](https://img.shields.io/badge/platform-ESP32%20%7C%20ESP8266-orange)
 ![displays](https://img.shields.io/badge/displays-GC9A01%20%7C%20ILI9341%20%7C%20ST7789%20%7C%20SSD1306-green)
 
+![GrokFace hero](docs/media/hero.png)
+
 A procedural avatar face engine for microcontrollers. Every frame is
 computed from **state + time** — blinking, spring-driven squash, wandering
 gaze, thinking dots — with **zero bitmaps and zero GIFs**.
@@ -52,7 +54,16 @@ void loop() {
 }
 ```
 
+## See it move
+
+![Face animation: idle, thinking, speaking, happy](docs/media/face-demo.gif)
+
+Every frame above is computed by the engine itself — rendered from the
+same C++ code that runs on the ESP32, no mockups.
+
 ## States
+
+![All eight states](docs/media/states.png)
 
 `Idle` · `Listening` · `Thinking` · `Speaking` · `Happy` · `Sleepy` ·
 `Surprised` · `Sad`
